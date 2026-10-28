@@ -96,6 +96,9 @@ jobs:
         exit 1
 
     - name: Perform CodeQL Analysis
+      # Code scanning may not be enabled for this repository (requires GitHub Advanced Security
+      # on private repos); don't fail the job on SARIF upload errors.
+      continue-on-error: true
       uses: github/codeql-action/analyze@v4
       with:
         category: "/language:${{matrix.language}}"
